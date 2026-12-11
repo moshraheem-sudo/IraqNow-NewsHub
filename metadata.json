@@ -1,0 +1,8 @@
+{
+  "name": "أخبار العالم",
+  "description": "تطبيق ومنصة أخبار العالم لمتابعة الأخبار العراقية والعربية والعالمية مباشرة مع التحديث التلقائي عبر GitHub.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
