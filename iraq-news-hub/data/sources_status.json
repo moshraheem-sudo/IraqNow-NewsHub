@@ -1,12 +1,12 @@
 {
   "schema_version": "1.0",
-  "last_run_at": "2026-12-11T19:29:44.762747Z",
+  "last_run_at": "2026-12-11T19:31:20.046734Z",
   "last_successful_update": "2026-12-11T19:29:44.762747Z",
   "total_stored_news": 1600,
   "last_merge": {
-    "new": 497,
-    "updated": 8,
-    "unchanged": 628
+    "new": 0,
+    "updated": 0,
+    "unchanged": 0
   },
   "sources": {
     "ina": {
