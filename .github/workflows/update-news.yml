@@ -42,9 +42,15 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Run scraper unit tests
+      - name: Validate scraper
         working-directory: iraq-news-hub
-        run: python -m unittest discover -s tests -t . -v
+        run: |
+          if [ -d tests ]; then
+            python -m unittest discover -s tests -t . -v
+          else
+            echo "No tests directory in the public repository; running Python compile validation instead."
+            python -m compileall -q scraper
+          fi
 
       - name: Scrape public Telegram, RSS, and X sources
         working-directory: iraq-news-hub
@@ -55,15 +61,19 @@ jobs:
             python -m scraper.main
           fi
 
-      - name: Sync Android bundled snapshot & commit data changes
+      - name: Sync snapshots & commit data changes
         run: |
-          cp iraq-news-hub/data/news.json app/src/main/assets/news.json
-          cp iraq-news-hub/data/sources_status.json app/src/main/assets/sources_status.json
-          cp iraq-news-hub/config/sources.json app/src/main/assets/sources.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add iraq-news-hub/data/news.json iraq-news-hub/data/sources_status.json \
-            app/src/main/assets/news.json app/src/main/assets/sources_status.json app/src/main/assets/sources.json
+          git add iraq-news-hub/data/news.json iraq-news-hub/data/sources_status.json iraq-news-hub/config/sources.json
+          if [ -d app/src/main/assets ]; then
+            cp iraq-news-hub/data/news.json app/src/main/assets/news.json
+            cp iraq-news-hub/data/sources_status.json app/src/main/assets/sources_status.json
+            cp iraq-news-hub/config/sources.json app/src/main/assets/sources.json
+            git add app/src/main/assets/news.json app/src/main/assets/sources_status.json app/src/main/assets/sources.json
+          else
+            echo "No Android app directory; skipping Android snapshot copy."
+          fi
           if git diff --cached --quiet; then
             echo "No changes to commit."
           else
