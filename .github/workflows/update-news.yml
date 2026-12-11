@@ -83,17 +83,21 @@ jobs:
           fi
 
       - name: Build GitHub Pages artifact
+        if: ${{ hashFiles('iraq-news-hub/web/**') != '' }}
         working-directory: iraq-news-hub
         run: python scripts/build_site.py
 
       - name: Configure Pages
+        if: ${{ hashFiles('iraq-news-hub/web/**') != '' }}
         uses: actions/configure-pages@v5
 
       - name: Upload Pages artifact
+        if: ${{ hashFiles('iraq-news-hub/web/**') != '' }}
         uses: actions/upload-pages-artifact@v3
         with:
           path: "iraq-news-hub/_site"
 
       - name: Deploy to GitHub Pages
+        if: ${{ hashFiles('iraq-news-hub/web/**') != '' }}
         id: deployment
         uses: actions/deploy-pages@v4
